@@ -6,7 +6,7 @@ import { OpenAIEmbeddings } from "@langchain/openai";
 import { QdrantVectorStore } from "@langchain/qdrant";
 import { OpenAI } from 'openai';
 
-const clinet = new OpenAI({ apiKey: process.env.API_KEY,
+const clinet = new OpenAI({ 
 })
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
@@ -54,8 +54,7 @@ app.get("/chat", async (req, res) => {
   const userQuery = req.query.message;
   const embeddings = new OpenAIEmbeddings({
     model: "text-embedding-3-small",
-    apiKey:
-      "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",
+    
   });
   const vectorStore = await QdrantVectorStore.fromExistingCollection(
     embeddings,
